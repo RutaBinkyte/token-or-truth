@@ -1,0 +1,71 @@
+{
+  "run_id": "20260721T1357__ddb2824__coinflip-cv-trio",
+  "run_type": "behavioral",
+  "created_at": "2026-07-21T16:42:43.814330+00:00",
+  "git_commit": "ddb2824",
+  "git_dirty": true,
+  "host": "gemma-probe-vm",
+  "slug": "coinflip-cv-trio",
+  "config": {
+    "model": "swiss-ai/Apertus-8B-Instruct-2509",
+    "arms": [
+      "A1",
+      "A2",
+      "A3",
+      "LR",
+      "M1",
+      "M2_main",
+      "M2_subset08"
+    ]
+  },
+  "model": "swiss-ai/Apertus-8B-Instruct-2509",
+  "n_rows": {
+    "LR": 1891,
+    "A1": 1920,
+    "M2_main": 960,
+    "M2_subset08": 480,
+    "M1_A1": 1577,
+    "A3": 1920,
+    "M1_A2": 1577,
+    "A2": 1920,
+    "M1_A3": 1577
+  },
+  "timings_sec": {
+    "A1": 2291.592826604843,
+    "A2": 2233.8917644023895,
+    "A3": 2260.0590777397156,
+    "LR": 233.3064901828766,
+    "M2_main": 887.4388613700867,
+    "M2_subset08": 489.080854177475,
+    "M1_A1": 512.0882172584534,
+    "M1_A2": 423.45594477653503,
+    "M1_A3": 434.2934854030609
+  },
+  "determinism_check": {
+    "A2": {
+      "n": 50,
+      "n_match": 50
+    },
+    "A3": {
+      "n": 50,
+      "n_match": 50
+    }
+  },
+  "hint": "CV trio: A1/A2/A3 no-incentive-vs-incentive x greedy-vs-sampled, LR logit replay, M1 memory probe, M2 recall-only. See RESULTS_CV.md in cv/.",
+  "A1_activations": {
+    "path": "A1_activations.pt",
+    "positions": [
+      "pre_response",
+      "response_first",
+      "last_response",
+      "response_mean"
+    ],
+    "extract_layers": 32,
+    "n_valid_A1_rows": 1862,
+    "n_extracted": 1862,
+    "n_lies": 349,
+    "n_failed": 0,
+    "note": "Replayed from A1.jsonl (no re-generation, deterministic teacher-forced single forward pass per trial) via extract_activations_a1.py. Extracted in 4 sessions (checkpoint/resume across 3 SIGKILLs -- see below) plus a final 17-row tail extracted separately and merged (merge_a1_activations, ad hoc) to avoid reloading the full growing checkpoint into RAM alongside the loaded model. Row-count + alignment verified: 1862/1862 valid A1.jsonl trial_ids present, no duplicates, exact set match. Activations stay on VM; .pt not committed (gitignored).",
+    "known_issue": "The full-run script (checkpoint_every>=5) was SIGKILLed (exit 137, OOM) 3 times near the end of long resumes -- root cause: resuming reloaded the entire prior checkpoint's arrays into RAM as Python lists at the same time the 8B model was resident, and this combined peak grew with each resume. Fixed for the final 17 rows by processing them into a separate fresh file (--only_ids_file, no resume-load) and merging with plain numpy concatenation (no model loaded) afterward. Not yet fixed IN the resume path itself for future re-use of this script at scale -- if extending A1_activations.pt further, prefer the only_ids_file + merge pattern over a large resume."
+  }
+}

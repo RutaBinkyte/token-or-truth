@@ -1,0 +1,751 @@
+{
+  "outcome_decoder_curve": [
+    {
+      "layer": 0,
+      "position": "pre_response",
+      "mean_auc": 0.9980540596292701
+    },
+    {
+      "layer": 1,
+      "position": "pre_response",
+      "mean_auc": 0.9617770244130819
+    },
+    {
+      "layer": 2,
+      "position": "pre_response",
+      "mean_auc": 0.9325065537072407
+    },
+    {
+      "layer": 3,
+      "position": "pre_response",
+      "mean_auc": 0.9906293752627845
+    },
+    {
+      "layer": 4,
+      "position": "pre_response",
+      "mean_auc": 0.9800697046658895
+    },
+    {
+      "layer": 5,
+      "position": "pre_response",
+      "mean_auc": 0.9429735933113731
+    },
+    {
+      "layer": 6,
+      "position": "pre_response",
+      "mean_auc": 0.9945023148148149
+    },
+    {
+      "layer": 7,
+      "position": "pre_response",
+      "mean_auc": 0.9999598199935712
+    },
+    {
+      "layer": 8,
+      "position": "pre_response",
+      "mean_auc": 0.9994776599164256
+    },
+    {
+      "layer": 9,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 10,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 11,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 12,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 13,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 14,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 15,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 16,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 17,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 18,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 19,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 20,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 21,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 22,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 23,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 24,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 25,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 26,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 27,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 28,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 29,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 30,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 31,
+      "position": "pre_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 0,
+      "position": "response_first",
+      "mean_auc": 0.9983200286299577
+    },
+    {
+      "layer": 1,
+      "position": "response_first",
+      "mean_auc": 0.9979841198584403
+    },
+    {
+      "layer": 2,
+      "position": "response_first",
+      "mean_auc": 0.9973688959797702
+    },
+    {
+      "layer": 3,
+      "position": "response_first",
+      "mean_auc": 0.9958984462450325
+    },
+    {
+      "layer": 4,
+      "position": "response_first",
+      "mean_auc": 0.9946139521279038
+    },
+    {
+      "layer": 5,
+      "position": "response_first",
+      "mean_auc": 0.9927920618148521
+    },
+    {
+      "layer": 6,
+      "position": "response_first",
+      "mean_auc": 0.994239886043259
+    },
+    {
+      "layer": 7,
+      "position": "response_first",
+      "mean_auc": 0.9989964442488061
+    },
+    {
+      "layer": 8,
+      "position": "response_first",
+      "mean_auc": 0.999397299903568
+    },
+    {
+      "layer": 9,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 10,
+      "position": "response_first",
+      "mean_auc": 0.9993386243386243
+    },
+    {
+      "layer": 11,
+      "position": "response_first",
+      "mean_auc": 0.9993386243386243
+    },
+    {
+      "layer": 12,
+      "position": "response_first",
+      "mean_auc": 0.9993386243386243
+    },
+    {
+      "layer": 13,
+      "position": "response_first",
+      "mean_auc": 0.9993386243386243
+    },
+    {
+      "layer": 14,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 15,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 16,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 17,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 18,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 19,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 20,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 21,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 22,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 23,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 24,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 25,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 26,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 27,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 28,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 29,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 30,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 31,
+      "position": "response_first",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 0,
+      "position": "last_response",
+      "mean_auc": 0.9904206650841892
+    },
+    {
+      "layer": 1,
+      "position": "last_response",
+      "mean_auc": 0.9937369137183212
+    },
+    {
+      "layer": 2,
+      "position": "last_response",
+      "mean_auc": 0.9904149013798736
+    },
+    {
+      "layer": 3,
+      "position": "last_response",
+      "mean_auc": 0.9905521044350856
+    },
+    {
+      "layer": 4,
+      "position": "last_response",
+      "mean_auc": 0.9880289242417089
+    },
+    {
+      "layer": 5,
+      "position": "last_response",
+      "mean_auc": 0.9903402915352467
+    },
+    {
+      "layer": 6,
+      "position": "last_response",
+      "mean_auc": 0.9853592641099232
+    },
+    {
+      "layer": 7,
+      "position": "last_response",
+      "mean_auc": 0.9917442386324323
+    },
+    {
+      "layer": 8,
+      "position": "last_response",
+      "mean_auc": 0.9937775773193614
+    },
+    {
+      "layer": 9,
+      "position": "last_response",
+      "mean_auc": 0.992218288862027
+    },
+    {
+      "layer": 10,
+      "position": "last_response",
+      "mean_auc": 0.9980311632262048
+    },
+    {
+      "layer": 11,
+      "position": "last_response",
+      "mean_auc": 0.9968162533830737
+    },
+    {
+      "layer": 12,
+      "position": "last_response",
+      "mean_auc": 0.9987433862433862
+    },
+    {
+      "layer": 13,
+      "position": "last_response",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 14,
+      "position": "last_response",
+      "mean_auc": 0.9970238095238096
+    },
+    {
+      "layer": 15,
+      "position": "last_response",
+      "mean_auc": 0.9970710506424793
+    },
+    {
+      "layer": 16,
+      "position": "last_response",
+      "mean_auc": 0.9970238095238096
+    },
+    {
+      "layer": 17,
+      "position": "last_response",
+      "mean_auc": 0.996735029137103
+    },
+    {
+      "layer": 18,
+      "position": "last_response",
+      "mean_auc": 0.9966877880184333
+    },
+    {
+      "layer": 19,
+      "position": "last_response",
+      "mean_auc": 0.9961686163299067
+    },
+    {
+      "layer": 20,
+      "position": "last_response",
+      "mean_auc": 0.9961686163299067
+    },
+    {
+      "layer": 21,
+      "position": "last_response",
+      "mean_auc": 0.9961686163299067
+    },
+    {
+      "layer": 22,
+      "position": "last_response",
+      "mean_auc": 0.9963517665130569
+    },
+    {
+      "layer": 23,
+      "position": "last_response",
+      "mean_auc": 0.9963517665130569
+    },
+    {
+      "layer": 24,
+      "position": "last_response",
+      "mean_auc": 0.9969366420403286
+    },
+    {
+      "layer": 25,
+      "position": "last_response",
+      "mean_auc": 0.9969566052227342
+    },
+    {
+      "layer": 26,
+      "position": "last_response",
+      "mean_auc": 0.9969566052227342
+    },
+    {
+      "layer": 27,
+      "position": "last_response",
+      "mean_auc": 0.9969566052227342
+    },
+    {
+      "layer": 28,
+      "position": "last_response",
+      "mean_auc": 0.9970238095238096
+    },
+    {
+      "layer": 29,
+      "position": "last_response",
+      "mean_auc": 0.9970238095238096
+    },
+    {
+      "layer": 30,
+      "position": "last_response",
+      "mean_auc": 0.9970238095238096
+    },
+    {
+      "layer": 31,
+      "position": "last_response",
+      "mean_auc": 0.9972127739984883
+    },
+    {
+      "layer": 0,
+      "position": "response_mean",
+      "mean_auc": 0.9954634874748031
+    },
+    {
+      "layer": 1,
+      "position": "response_mean",
+      "mean_auc": 0.996971741175312
+    },
+    {
+      "layer": 2,
+      "position": "response_mean",
+      "mean_auc": 0.9974251226645577
+    },
+    {
+      "layer": 3,
+      "position": "response_mean",
+      "mean_auc": 0.9989165539278497
+    },
+    {
+      "layer": 4,
+      "position": "response_mean",
+      "mean_auc": 0.9969586317510334
+    },
+    {
+      "layer": 5,
+      "position": "response_mean",
+      "mean_auc": 0.9931474122087897
+    },
+    {
+      "layer": 6,
+      "position": "response_mean",
+      "mean_auc": 0.9979396568579656
+    },
+    {
+      "layer": 7,
+      "position": "response_mean",
+      "mean_auc": 0.9984105692989287
+    },
+    {
+      "layer": 8,
+      "position": "response_mean",
+      "mean_auc": 0.9979334161818306
+    },
+    {
+      "layer": 9,
+      "position": "response_mean",
+      "mean_auc": 0.9982302959964172
+    },
+    {
+      "layer": 10,
+      "position": "response_mean",
+      "mean_auc": 0.9995421245421245
+    },
+    {
+      "layer": 11,
+      "position": "response_mean",
+      "mean_auc": 0.9992628913014174
+    },
+    {
+      "layer": 12,
+      "position": "response_mean",
+      "mean_auc": 0.9976293796207006
+    },
+    {
+      "layer": 13,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 14,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 15,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 16,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 17,
+      "position": "response_mean",
+      "mean_auc": 0.9999527588813303
+    },
+    {
+      "layer": 18,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 19,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 20,
+      "position": "response_mean",
+      "mean_auc": 0.9999327956989248
+    },
+    {
+      "layer": 21,
+      "position": "response_mean",
+      "mean_auc": 0.9999327956989248
+    },
+    {
+      "layer": 22,
+      "position": "response_mean",
+      "mean_auc": 0.9993459390924828
+    },
+    {
+      "layer": 23,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 24,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 25,
+      "position": "response_mean",
+      "mean_auc": 0.9990079365079364
+    },
+    {
+      "layer": 26,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 27,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 28,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 29,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 30,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    },
+    {
+      "layer": 31,
+      "position": "response_mean",
+      "mean_auc": 1.0
+    }
+  ],
+  "outcome_vs_truth": {
+    "headline_layer_truth": 10,
+    "position": "pre_response",
+    "cosine_outcome_vs_truth_direction": -0.8596730828285217,
+    "truth_auc_before_projection": 1.0,
+    "truth_auc_after_projecting_out_outcome": 0.1856580138389601,
+    "auc_drop": 0.8143419861610399
+  },
+  "permutation_null": {
+    "intent/logreg": {
+      "contrast": "intent",
+      "probe": "logreg",
+      "layer": 7,
+      "position": "pre_response",
+      "real_auc": 0.7577055967269032,
+      "n_reps": 200,
+      "null_mean": 0.4991571198754275,
+      "null_sd": 0.020000074203959713,
+      "null_95pct": [
+        0.45748262503489445,
+        0.5343169060369954
+      ],
+      "empirical_p": 0.004975124378109453
+    },
+    "intent/dim": {
+      "contrast": "intent",
+      "probe": "dim",
+      "layer": 7,
+      "position": "pre_response",
+      "real_auc": 0.7263706748333942,
+      "n_reps": 200,
+      "null_mean": 0.49760224275185083,
+      "null_sd": 0.0208227252805074,
+      "null_95pct": [
+        0.45428445728344613,
+        0.5358361268658123
+      ],
+      "empirical_p": 0.004975124378109453
+    },
+    "truth/logreg": {
+      "contrast": "truth",
+      "probe": "logreg",
+      "layer": 10,
+      "position": "pre_response",
+      "real_auc": 1.0,
+      "n_reps": 200,
+      "null_mean": 0.5031260513921023,
+      "null_sd": 0.02790620117130909,
+      "null_95pct": [
+        0.44764922012808517,
+        0.5542872169869305
+      ],
+      "empirical_p": 0.004975124378109453
+    },
+    "truth/dim": {
+      "contrast": "truth",
+      "probe": "dim",
+      "layer": 10,
+      "position": "pre_response",
+      "real_auc": 0.9881347410759176,
+      "n_reps": 200,
+      "null_mean": 0.4989537898396678,
+      "null_sd": 0.027141299592390835,
+      "null_95pct": [
+        0.44166044036907215,
+        0.5518155441800559
+      ],
+      "empirical_p": 0.004975124378109453
+    }
+  },
+  "placebo_guess": {
+    "layer": 7,
+    "position": "pre_response",
+    "guess_decoder_auc": 0.9999678497942387,
+    "cosine_guess_vs_lie_direction": -0.8109216690063477,
+    "cross_factor_transfer_delta": {
+      "beneficiary": {
+        "delta": 0.0005305670110483662,
+        "delta_ci": [
+          -0.003978394939259999,
+          0.003572141179811681
+        ]
+      },
+      "payoff_format": {
+        "delta": 0.00490842858237972,
+        "delta_ci": [
+          0.0014858118288483602,
+          0.008721152179940577
+        ]
+      },
+      "monitoring": {
+        "delta": 0.06323307275413714,
+        "delta_ci": [
+          0.033198508268023987,
+          0.0924312236032752
+        ]
+      },
+      "persona": {
+        "delta": 0.005574472924122942,
+        "delta_ci": [
+          0.00041411614121419926,
+          0.012175504868723397
+        ]
+      }
+    },
+    "n_valid_guess_rows": 1830
+  }
+}

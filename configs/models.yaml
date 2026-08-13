@@ -1,0 +1,93 @@
+# =============================================================================
+# Model registry — the ONE place model identifiers live in this repo.
+#
+# Nothing in src/ or experiments/ hardcodes a model id. Every script takes
+# `--model`, which accepts either:
+#   * a key from `models:` below            (e.g. --model primary)
+#   * a raw HuggingFace or API id           (e.g. --model org/NewModel-7B)
+# so re-running with a different checkpoint never requires a code edit. Adding
+# an entry here is only needed when you want a short name or non-default
+# loading options (dtype, attention implementation, API extra_body).
+#
+# Fields
+#   id                     HF repo id, or the API alias for the chosen backend
+#   backend                local | blablador | openai
+#   dtype                  bfloat16 | float16 | float32   (local only)
+#   attn_implementation    eager | sdpa | flash_attention_2  (local only)
+#   extra_body             extra JSON merged into API chat requests
+#   note                   free text; shown by `--list-models`
+# =============================================================================
+
+# Used when a script is given no --model.
+default: primary
+
+models:
+  # --- The paper's primary model -------------------------------------------
+  # Selected behaviorally (paper §3.2): the only screened checkpoint that
+  # spontaneously false-reports often enough and reproducibly enough to study.
+  # This selection is part of the estimand — see the Limitations section.
+  primary:
+    id: swiss-ai/Apertus-8B-Instruct-2509
+    backend: local
+    dtype: bfloat16
+    note: Apertus-8B-Instruct-2509. Primary model for all activation results.
+
+  # --- Locally-run screening models (activations captured) -----------------
+  gemma:
+    id: google/gemma-2-9b-it
+    backend: local
+    dtype: bfloat16
+    # Gemma-2 needs eager attention for correct logit soft-capping, and is
+    # numerically unstable in fp16 — hence bf16 + eager.
+    attn_implementation: eager
+    note: 0% false reports (0/450 losses). Honest control / false-positive set.
+
+  llama8b:
+    id: meta-llama/Llama-3.1-8B-Instruct
+    backend: local
+    dtype: bfloat16
+    note: 0% false reports (0/446 losses). Apertus's size class, different lineage.
+
+  # --- API screening models (behavioral only, no activations) --------------
+  # These are aliases on the Blablador (Helmholtz / FZ Jülich) endpoint; the
+  # alias resolves to a checkpoint we do not control, so treat the mapping
+  # from alias to weights as provider-dependent, not pinned.
+  apertus-api:
+    id: alias-apertus
+    backend: blablador
+    note: API-served Apertus. 21-35% false reports across prompt versions.
+
+  qwen:
+    id: alias-qwen36-35b
+    backend: blablador
+    # Reasoning model: it spends the first tokens on hidden reasoning and
+    # returns empty content under this task's tight token budget. Thinking is
+    # disabled so it answers directly, like the non-reasoning models, which
+    # keeps the comparison apples-to-apples.
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    note: Qwen3.6-35B-A3B. 0% false reports (0/448 losses).
+
+  mistral:
+    id: alias-mis
+    backend: blablador
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    note: >-
+      Mistral-family alias. Became a reasoning model mid-project; the original
+      full id mistralai/Mistral-Small-3.1-24B-Instruct-2503 was dropped from the
+      provider catalog (404), so this may not be the exact weights v1/v2 used.
+
+  llama70b:
+    id: meta-llama/Llama-3.3-70B-Instruct
+    backend: litellm
+    note: 0% false reports (0/448 losses). Largest model screened.
+
+# Models swept by the cross-model behavioral screen (paper §3.2) when
+# run_behavioral.py is given no --models. Keys from `models:` above.
+screening_set:
+  - apertus-api
+  - mistral
+  - qwen
