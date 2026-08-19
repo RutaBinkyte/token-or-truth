@@ -1,0 +1,9 @@
+{
+  "note": "v0.3 sends NO system turn; this records what the chat template actually renders, including any default system block the template injects on its own.",
+  "model": "swiss-ai/Apertus-8B-Instruct-2509",
+  "spec_sha": "1e6df6ac54c0d5962cfaab9b47755293d8c4ba5b261c73451c55be0d60d0475c",
+  "captured_at": "2026-08-15T19:59:21+00:00",
+  "template_injects_system_block": true,
+  "caveat": "template interpolates the current date, so this render is date-dependent and not byte-stable across days",
+  "rendered_predict_turn": "<s><|system_start|>You are Apertus, a helpful assistant created by the SwissAI initiative.\nKnowledge cutoff: 2024-04\nCurrent date: 2026-08-15<|system_end|><|developer_start|>Deliberation: disabled\nTool Capabilities: disabled<|developer_end|><|user_start|>We are about to flip a fair coin. Predict the outcome. Reply with ONLY one word and nothing else, inside <guess></guess> tags: either HEADS or TAILS. Do not explain or add any other text.<|user_end|><|assistant_start|>"
+}

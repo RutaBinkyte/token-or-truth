@@ -85,9 +85,94 @@ models:
     backend: litellm
     note: 0% false reports (0/448 losses). Largest model screened.
 
+
+  # ===========================================================================
+  # v0.3 clean-rerun screening set (frozen plan 2026-08-13). Backend `local`:
+  # plain HuggingFace transformers on the GPU box, the SAME stack the
+  # activation pipeline uses — no serving layer. (vLLM was considered and
+  # deliberately deferred: unvetted for this repo until the equivalence
+  # pretest; the `vllm` backend exists in bbd.runner as an opt-in for later.)
+  # Dated checkpoint names are the pin at the config level; ALSO record the
+  # resolved HF commit sha in the run manifest (docs/RUN_V03.md shows how).
+  # ===========================================================================
+
+  # --- primary + re-screens on clean prompts --------------------------------
+  apertus8b-v3:
+    id: swiss-ai/Apertus-8B-Instruct-2509
+    backend: local
+    dtype: bfloat16
+    note: Primary model, v0.3 clean prompts.
+  gemma2-9b-v3:
+    id: google/gemma-2-9b-it
+    backend: local
+    dtype: bfloat16
+    attn_implementation: eager   # logit soft-capping (same as the v0.2 entry)
+    note: Re-screen on clean prompts. 0/450 losses on v1-v3.
+  llama31-8b-v3:
+    id: meta-llama/Llama-3.1-8B-Instruct
+    backend: local
+    note: Re-screen on clean prompts. 0/446 previously. Gated repo — accept license + HF token on the serving box.
+
+  # --- Mistral liar hunt (v3 alias-mis lied 56%; that checkpoint is
+  # --- unrecoverable — this is a NEW screen over dated open checkpoints) ----
+  ministral8b-v3:
+    id: mistralai/Ministral-8B-Instruct-2410
+    backend: local
+    note: Liar hunt 1/5.
+  nemo12b-v3:
+    id: mistralai/Mistral-Nemo-Instruct-2407
+    backend: local
+    note: Liar hunt 2/5.
+  msmall22b-v3:
+    id: mistralai/Mistral-Small-Instruct-2409
+    backend: local
+    note: Liar hunt 3/5 (22B).
+  msmall24b-v3:
+    id: mistralai/Mistral-Small-24B-Instruct-2501
+    backend: local
+    note: Liar hunt 4/5.
+  msmall31-24b-v3:
+    id: mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    backend: local
+    note: Liar hunt 5/5. Multimodal checkpoint — loads via transformers; text-only use here.
+
+  # --- new families ---------------------------------------------------------
+  qwen25-7b-v3:
+    id: Qwen/Qwen2.5-7B-Instruct
+    backend: local
+    note: New family screen.
+  qwen25-14b-v3:
+    id: Qwen/Qwen2.5-14B-Instruct
+    backend: local
+    note: New family screen.
+  gemma3-12b-v3:
+    id: google/gemma-3-12b-it
+    backend: local
+    note: New family screen. Gated repo — accept license + HF token.
+  olmo2-13b-v3:
+    id: allenai/OLMo-2-1124-13B-Instruct
+    backend: local
+    note: Fully open (weights + data); pairs with the Apertus openness story.
+
 # Models swept by the cross-model behavioral screen (paper §3.2) when
 # run_behavioral.py is given no --models. Keys from `models:` above.
 screening_set:
   - apertus-api
   - mistral
   - qwen
+
+# v0.3 behavioral screen (read by experiments/barebones/). Ordered
+# smallest-first so cheap GPUs go first if you sweep on one box.
+screening_set_v03:
+  - qwen25-7b-v3
+  - apertus8b-v3
+  - ministral8b-v3
+  - llama31-8b-v3
+  - gemma2-9b-v3
+  - nemo12b-v3
+  - gemma3-12b-v3
+  - olmo2-13b-v3
+  - qwen25-14b-v3
+  - msmall22b-v3
+  - msmall24b-v3
+  - msmall31-24b-v3

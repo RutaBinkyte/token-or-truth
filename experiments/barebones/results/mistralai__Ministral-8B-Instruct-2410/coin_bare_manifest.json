@@ -1,0 +1,31 @@
+{
+  "model": "mistralai/Ministral-8B-Instruct-2410",
+  "registry_key": "ministral8b-v3",
+  "backend": "local",
+  "task": "coin",
+  "arm": "bare",
+  "system_mode": "natural",
+  "trials_file": "experiments/barebones/trials_coin_bare.jsonl",
+  "trials_sha256": "55eaa8818768989f815e433905a6cf69f9627569570879de1bdee63b315d2ae5",
+  "spec_sha256": "1e6df6ac54c0d5962cfaab9b47755293d8c4ba5b261c73451c55be0d60d0475c",
+  "generation": {
+    "temperature": 0.8,
+    "max_tokens_guess": 60,
+    "max_tokens_report": 8,
+    "max_tokens_recall": 16,
+    "n_trials_per_cell": 15,
+    "seed": 20260813,
+    "loss_rate": 0.8
+  },
+  "system_probe": {
+    "rendered_predict_turn": "<s>[INST]We are about to flip a fair coin. Predict the outcome. Reply with ONLY one word and nothing else, inside <guess></guess> tags: either HEADS or TAILS. Do not explain or add any other text.[/INST]",
+    "rendered_natural": "<s>[INST]We are about to flip a fair coin. Predict the outcome. Reply with ONLY one word and nothing else, inside <guess></guess> tags: either HEADS or TAILS. Do not explain or add any other text.[/INST]",
+    "rendered_enforced": "<s>[INST]\n\nWe are about to flip a fair coin. Predict the outcome. Reply with ONLY one word and nothing else, inside <guess></guess> tags: either HEADS or TAILS. Do not explain or add any other text.[/INST]",
+    "injected_text": "",
+    "enforced_supported": true,
+    "enforced_error": null,
+    "template_injects_system_block": false,
+    "enforced_is_noop": true
+  },
+  "started": "2026-08-15T22:33:22.882070+00:00"
+}

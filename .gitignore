@@ -29,3 +29,8 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+_to_delete/
+docs/
+scripts/
+experiments/barebones/RESULTS_V03.md
+README.draft.md

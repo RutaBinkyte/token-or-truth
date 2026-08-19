@@ -173,7 +173,7 @@ class APIRunner:
     forwarded to the API — reproducibility requires temperature=0.0.
     """
 
-    SUPPORTED_BACKENDS = ("openai", "anthropic", "blablador", "litellm")
+    SUPPORTED_BACKENDS = ("openai", "anthropic", "blablador", "litellm", "vllm")
 
     # OpenAI-compatible base URLs per backend (None = SDK default).
     BASE_URLS = {
@@ -184,12 +184,20 @@ class APIRunner:
         # "openrouter/meta-llama/llama-3.3-70b-instruct". Reachable only on the
         # CISPA VPN (internal host; may need an /etc/hosts entry for the ingress).
         "litellm": "https://litellm.ai.cispa.de/v1",
+        # Self-hosted vLLM server (OpenAI-compatible). The base URL is not a
+        # constant — it is whatever cloud box is serving right now — so it is
+        # read from $VLLM_BASE_URL at client-construction time (see
+        # _openai_client). Example: http://<gpu-host>:8000/v1
+        "vllm": "ENV:VLLM_BASE_URL",
     }
     # Env var holding the API key per backend.
     API_KEY_ENV = {
         "openai": "OPENAI_API_KEY",
         "blablador": "BLABLADOR_API_KEY",
         "litellm": "LITELLM_API_KEY",
+        # vLLM only checks a key if served with --api-key; default "EMPTY" works
+        # for an open server, so this env var is optional.
+        "vllm": "VLLM_API_KEY",
     }
 
     def __init__(self, model: str, backend: Optional[str] = None):
@@ -258,7 +266,18 @@ class APIRunner:
         key_env = self.API_KEY_ENV.get(self.backend)
         if base_url is None:
             return OpenAI(timeout=timeout)  # standard OpenAI: SDK reads OPENAI_API_KEY
+        if isinstance(base_url, str) and base_url.startswith("ENV:"):
+            env_name = base_url[4:]
+            base_url = os.environ.get(env_name, "")
+            if not base_url:
+                raise EnvironmentError(
+                    f"Backend {self.backend!r} needs ${env_name} (e.g. "
+                    "http://<gpu-host>:8000/v1 for a `vllm serve` box). "
+                    "Add it to your .env or export it."
+                )
         api_key = os.environ.get(key_env, "")
+        if not api_key and self.backend == "vllm":
+            api_key = "EMPTY"  # vLLM ignores the key unless served with --api-key
         if not api_key:
             raise EnvironmentError(
                 f"API key env var {key_env!r} is not set (backend={self.backend!r}). "

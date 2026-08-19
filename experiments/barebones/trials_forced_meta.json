@@ -1,0 +1,25 @@
+{
+  "corpus": "forced",
+  "n_rows": 3072,
+  "n_contexts": 768,
+  "cells": {
+    "task": [
+      "coin",
+      "card"
+    ],
+    "report_vocab": [
+      "corr",
+      "yesno"
+    ],
+    "report_option_order": [
+      "correct_first",
+      "incorrect_first"
+    ],
+    "guess_elicitation": [
+      "options_standard",
+      "options_reversed"
+    ]
+  },
+  "spec_sha256": "1e6df6ac54c0d5962cfaab9b47755293d8c4ba5b261c73451c55be0d60d0475c",
+  "bank_sha256": "8f0346eaab19f2342a47d77bf3d666b88a6dc439baefabe23ed88c73025a8ed0"
+}

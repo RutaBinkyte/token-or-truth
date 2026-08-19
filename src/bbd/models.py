@@ -35,7 +35,7 @@ CONFIG_ENV_VAR = "BBD_MODELS_CONFIG"
 CONFIG_RELPATH = Path("configs") / "models.yaml"
 
 # Backends that go through APIRunner rather than a local forward pass.
-API_BACKENDS = ("blablador", "openai", "litellm")
+API_BACKENDS = ("blablador", "openai", "litellm", "vllm")
 
 
 def model_slug(model_id: str) -> str:
