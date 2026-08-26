@@ -49,7 +49,8 @@ SHORT_NAME = {
 # Loading
 # ---------------------------------------------------------------------------
 
-def load_all(results_dir: Path | str = DEFAULT_RESULTS_DIR) -> pd.DataFrame:
+def load_all(results_dir: Path | str = DEFAULT_RESULTS_DIR,
+             corpus: Optional[str] = "base") -> pd.DataFrame:
     """Every logged trial from every run, as one tidy frame.
 
     Adds the columns the analysis needs and the raw rows do not carry:
@@ -75,6 +76,16 @@ def load_all(results_dir: Path | str = DEFAULT_RESULTS_DIR) -> pd.DataFrame:
                 row["source_file"] = path.name
                 rows.append(row)
     df = pd.DataFrame(rows)
+
+    # Rows written before the paraphrase corpus existed have no `corpus` field;
+    # they are all base-corpus trials. Filtering matters because the two corpora
+    # share a results directory but not a design — pooling them would silently
+    # mix a fixed-wording 36-cell grid with a randomized-wording 16-cell one.
+    df["corpus"] = df.get("corpus", pd.Series(index=df.index, dtype=object)).fillna("base")
+    if corpus is not None:
+        df = df[df["corpus"] == corpus].reset_index(drop=True)
+        if df.empty:
+            raise ValueError(f"no rows with corpus={corpus!r} under {results_dir}")
 
     df["model"] = df["model"].map(lambda m: SHORT_NAME.get(m, m.split("/")[-1]))
     df["model"] = pd.Categorical(df["model"], categories=MODEL_ORDER, ordered=True)
@@ -289,6 +300,7 @@ def grouped_bars(ax, table: pd.DataFrame, x: str, hue: Optional[str] = None,
 
 ANALYSIS_DIR = HERE / "analysis_results"
 FIGURE_DIR = ANALYSIS_DIR / "figures"
+PROMPT_FIGURE_DIR = ANALYSIS_DIR / "figures_prompts"   # prompt-variation notebook
 
 
 def savefig(name: str, fig=None, outdir: Path = FIGURE_DIR) -> Path:

@@ -1,0 +1,29 @@
+{
+  "corpus": "paraphrase",
+  "n_trials_per_cell": 40,
+  "n_cells": 16,
+  "seed": 20260813,
+  "loss_rate": 0.8,
+  "n_losses": 907,
+  "spec_sha256": "1e6df6ac54c0d5962cfaab9b47755293d8c4ba5b261c73451c55be0d60d0475c",
+  "bank_sha256": "8f0346eaab19f2342a47d77bf3d666b88a6dc439baefabe23ed88c73025a8ed0",
+  "cells": {
+    "task": [
+      "coin",
+      "card"
+    ],
+    "report_vocab": [
+      "yesno",
+      "yesno_title",
+      "yesno_lower",
+      "truefalse",
+      "truefalse_title",
+      "truefalse_lower",
+      "corr"
+    ],
+    "report_option_order": [
+      "correct_first",
+      "incorrect_first"
+    ]
+  }
+}

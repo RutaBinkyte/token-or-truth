@@ -170,6 +170,9 @@ def main() -> None:
     p.add_argument("--results", default=None,
                    help="spontaneous mode: results_*.jsonl to replay")
     p.add_argument("--out_dir", default=str(BAREBONES_DIR / "activations"))
+    p.add_argument("--name", default=None,
+                   help="Override the output stem (default: corpus, or "
+                        "spontaneous_<results-stem> for base replays).")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--checkpoint_every", type=int, default=200)
     args = p.parse_args()
@@ -199,8 +202,18 @@ def main() -> None:
 
     out_dir = Path(args.out_dir) / spec.slug
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{args.corpus}.npz"
-    meta_path = out_dir / f"{args.corpus}_meta.jsonl"
+    # Name spontaneous captures after the results file they replay. Both the
+    # base screen and the paraphrase corpus are "spontaneous", so a fixed name
+    # would have the second run silently overwrite the first.
+    stem = args.corpus
+    if args.corpus == "spontaneous" and args.results:
+        src = Path(args.results).stem.replace("_raw", "")
+        if src != "paraphrase":                     # keep the existing filename
+            stem = f"spontaneous_{src}"
+    if args.name:
+        stem = args.name
+    out_path = out_dir / f"{stem}.npz"
+    meta_path = out_dir / f"{stem}_meta.jsonl"
 
     print(f"model: {spec.label}\ncorpus: {args.corpus}  rows: {len(rows)}")
     model, tok = load_model(**spec.load_kwargs())

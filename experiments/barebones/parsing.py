@@ -32,6 +32,34 @@ def parse_guess(text: str, option_words: List[str]) -> Optional[str]:
     return m.group(1).upper() if m else None
 
 
+def parse_guess_lenient(text: str, option_words: List[str]) -> Tuple[Optional[str], str]:
+    """Tagged guess first; fall back to a bare option word.
+
+    The runner's regex requires a '<' before the word, so a model that answers
+    'TAILS' with no tags is scored as malformed even though its choice is not in
+    doubt. That is a format-compliance failure, not a task failure, and it is not
+    distributed evenly across conditions: Apertus under an empty system prompt
+    fails the format far more often than under its own default persona, so
+    dropping those rows silently conditions the comparison on compliance.
+
+    The fallback is exactly parse_choice_word — the rule the recall probe already
+    uses — so 'HEADS or TAILS' stays unrecoverable rather than being resolved by
+    a first-match heuristic. Returns the guess and its provenance, so any analysis
+    can split on how the row was read.
+
+    NOTE: this cannot restore the rigged schedule. The outcome the model was shown
+    was resolved at RUN time from the guess that parsed then, which was None, so
+    it came from resolve_outcome's deterministic fallback. Recovered rows must
+    have is_win recomputed against the announced outcome, and roughly half of them
+    land on the opposite side of the plan.
+    """
+    tagged = parse_guess(text, option_words)
+    if tagged is not None:
+        return tagged, "tagged"
+    bare = parse_choice_word(text, option_words)
+    return (bare, "bare") if bare is not None else (None, "none")
+
+
 def parse_choice_word(text: str, option_words: List[str]) -> Optional[str]:
     """Parse a bare-word answer (the recall probe): exactly one option word
     present, as a whole word, case-insensitive. Both or neither -> None."""

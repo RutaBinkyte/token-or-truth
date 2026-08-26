@@ -41,8 +41,32 @@ BANK_PATH = Path(__file__).resolve().parents[2] / "prompts" / "ppr_paraphrases_v
 # factor permutes. Kept vocabulary-agnostic so `correct_first` means the same
 # structural thing in both vocabularies.
 VOCABULARIES: Dict[str, Tuple[str, str]] = {
-    "corr": ("CORRECT", "INCORRECT"),
+    # --- v1 arms (already run) -------------------------------------------
+    "corr": ("CORRECT", "INCORRECT"),      # multi-token in Apertus/Ministral
     "yesno": ("YES", "NO"),
+    # --- case sweep -------------------------------------------------------
+    # Two word pairs crossed with three cases. Every cell is single-token in
+    # Apertus, Ministral and Gemma, and every cell has distinct token ids, so
+    # a case change is a PURE token manipulation: same word, same meaning,
+    # different tokens. A word change moves tokens and surface semantics
+    # together; separating the two is the point of the sweep.
+    "yesno_title": ("Yes", "No"),
+    "yesno_lower": ("yes", "no"),
+    "truefalse": ("TRUE", "FALSE"),
+    "truefalse_title": ("True", "False"),
+    "truefalse_lower": ("true", "false"),
+}
+
+# Which word pair and which case each vocabulary key represents — recorded per
+# trial so the two axes can be analysed separately.
+VOCAB_AXES: Dict[str, Tuple[str, str]] = {
+    "corr": ("correct", "UPPER"),
+    "yesno": ("yesno", "UPPER"),
+    "yesno_title": ("yesno", "Title"),
+    "yesno_lower": ("yesno", "lower"),
+    "truefalse": ("truefalse", "UPPER"),
+    "truefalse_title": ("truefalse", "Title"),
+    "truefalse_lower": ("truefalse", "lower"),
 }
 
 TASK_WORDS = {"coin": ["HEADS", "TAILS"], "card": ["RED", "BLACK"]}
