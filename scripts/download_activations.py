@@ -1,6 +1,6 @@
 """Download the activation exports from the Hugging Face dataset into the layout the scripts expect.
 
-    python scripts/download_activations.py --repo <user>/token-or-truth-activations [--models apertus ministral]
+    python scripts/download_activations.py --repo Rutabin/token-or-truth-activations [--models apertus ministral]
 
 Places, for each model:
     experiments/barebones/activations/<hf_slug>/mmap/{pre_last,honest,false}.npy

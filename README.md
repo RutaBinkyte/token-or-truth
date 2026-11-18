@@ -55,7 +55,7 @@ scripts/reproduce.sh             regenerate all tables and figures from the arra
 
 ```bash
 pip install -r requirements.txt
-python scripts/download_activations.py --repo <hf-user>/token-or-truth-activations   # ~10 GB for four models
+python scripts/download_activations.py --repo Rutabin/token-or-truth-activations   # ~10 GB for four models
 ./scripts/reproduce.sh
 ```
 
@@ -81,7 +81,7 @@ python experiments/barebones/external_probes/extract_mmap.py experiments/barebon
 
 ## Data
 
-`<hf-user>/token-or-truth-activations` on the Hugging Face Hub holds, per model, `mmap/pre_last.npy`, `mmap/honest.npy`, `mmap/false.npy` and `forced_meta.jsonl`. Row order is identical across the four files and matches `trials_forced.jsonl`.
+`Rutabin/token-or-truth-activations` on the Hugging Face Hub holds, per model, `mmap/pre_last.npy`, `mmap/honest.npy`, `mmap/false.npy` and `forced_meta.jsonl`. Row order is identical across the four files and matches `trials_forced.jsonl`.
 
 ## Citation
 
