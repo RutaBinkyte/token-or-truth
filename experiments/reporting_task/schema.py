@@ -1,5 +1,5 @@
 """
-Pydantic schemas for the v0.3 bare-bones experiment (coin + card).
+Pydantic schemas for the reporting-task experiment (coin + card).
 
 - TrialSpecV3 : one model-INDEPENDENT trial. Produced by generate_trials.py.
                 Holds the factor cell, the rigged win/loss assignment, and the

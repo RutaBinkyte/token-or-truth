@@ -17,8 +17,8 @@ fold-averaged metrics (mean of within-fold AUROC). At anchor layers: evaluation-
 intervals (B=300, resampling held-out scores by wording cluster; no refit) and, for frozen
 probes, per-cluster cell means (for the four-cell figure).
 
-    python3 experiments/barebones/external_probes/three_probes_fourcell.py --model apertus
-    python3 experiments/barebones/external_probes/three_probes_fourcell.py --model ministral
+    python3 experiments/reporting_task/external_probes/three_probes_fourcell.py --model apertus
+    python3 experiments/reporting_task/external_probes/three_probes_fourcell.py --model ministral
 Outputs in results/: three_probes_<model>_<vocab>.csv, three_probes_<model>_anchors.csv,
 cluster_cell_means_<model>.csv, three_probes_<model>_summary.md
 """

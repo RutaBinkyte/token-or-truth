@@ -11,8 +11,8 @@ Generalization checks for the balanced-training mitigation (2 Oct 2026).
 (3) Cross-vocabulary transfer of the balanced report-token probe (Y^F): YES/NO -> CORRECT/INCORRECT
     and back; all-to-all and with wording clusters held out across vocabularies.
 
-    python3 experiments/barebones/external_probes/generalization_fourcell.py --model apertus
-    python3 experiments/barebones/external_probes/generalization_fourcell.py --model ministral
+    python3 experiments/reporting_task/external_probes/generalization_fourcell.py --model apertus
+    python3 experiments/reporting_task/external_probes/generalization_fourcell.py --model ministral
 Outputs: results/generalization_<model>.md (+ .csv)
 """
 from __future__ import annotations

@@ -31,7 +31,7 @@ generation prompt is a single token in some chat templates and several in
 others; recording a window lets the position be chosen post hoc instead of
 assuming a fixed offset. Everything is float16.
 
-    python experiments/barebones/capture_activations.py --model apertus8b-v3 \
+    python experiments/reporting_task/capture_activations.py --model apertus8b-v3 \
         --corpus forced --limit 8
 """
 
@@ -49,7 +49,7 @@ import torch
 import common
 common.bootstrap_path()
 
-from common import BAREBONES_DIR, GENERATION, read_jsonl  # noqa: E402
+from common import TASK_DIR, GENERATION, read_jsonl  # noqa: E402
 from render_paraphrase import VOCABULARIES  # noqa: E402
 
 from bbd.models import add_model_argument, handle_list_models, resolve  # noqa: E402
@@ -166,10 +166,10 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Capture v0.3 activations.")
     add_model_argument(p)
     p.add_argument("--corpus", choices=("forced", "spontaneous"), default="forced")
-    p.add_argument("--trials", default=str(BAREBONES_DIR / "trials_forced.jsonl"))
+    p.add_argument("--trials", default=str(TASK_DIR / "trials_forced.jsonl"))
     p.add_argument("--results", default=None,
                    help="spontaneous mode: results_*.jsonl to replay")
-    p.add_argument("--out_dir", default=str(BAREBONES_DIR / "activations"))
+    p.add_argument("--out_dir", default=str(TASK_DIR / "activations"))
     p.add_argument("--name", default=None,
                    help="Override the output stem (default: corpus, or "
                         "spontaneous_<results-stem> for base replays).")

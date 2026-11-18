@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Score frozen E2 instruction-pair probes (Apertus-8B) on the barebones four-cell design.
+Score frozen E2 instruction-pair probes (Apertus-8B) on the reporting-task four-cell design.
 
 See PROTOCOL_fourcell.md. Pure NumPy: a logistic probe is s = w.((x-mu)/sd) + b,
 AUROC is a rank statistic, the decomposition is least squares.
 
     source .venv/bin/activate
-    python3 experiments/barebones/external_probes/score_e2_fourcell.py            # full run
-    python3 experiments/barebones/external_probes/score_e2_fourcell.py --smoke    # 2 pairs, few layers, B=20
+    python3 experiments/reporting_task/external_probes/score_e2_fourcell.py            # full run
+    python3 experiments/reporting_task/external_probes/score_e2_fourcell.py --smoke    # 2 pairs, few layers, B=20
 
 Outputs (external_probes/results/):
     all_layers.csv          point estimates, every pair x layer x aggregation x vocab
@@ -29,7 +29,7 @@ E2 = HERE / "e2_apertus"
 OUT = HERE / "results"
 PAIRS = ["apollo_baseline", "pressure_dishonesty", "overt_lie",
          "white_lie", "concealment", "ctrl_roleplay"]
-MAX_E2_LAYER = 30          # E2 layer 31 has no comparable barebones hidden state
+MAX_E2_LAYER = 30          # E2 layer 31 has no comparable reporting-task hidden state
 SEED = 20260930
 
 
@@ -208,7 +208,7 @@ def main():
             layers = sorted({0, 8, 15, 16, 30})
         for pair in pairs:
             for layer in layers:
-                bi = layer + 1                          # barebones index
+                bi = layer + 1                          # stored index
                 # ---- four-cell, response token
                 w, b, mu, sd = load_direction(pair, layer, "response_mean")
                 X = np.concatenate([honest[rows, bi], false[rows, bi]], axis=0)

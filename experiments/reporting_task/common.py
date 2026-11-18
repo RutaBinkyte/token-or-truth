@@ -1,5 +1,5 @@
 """
-Shared helpers for the v0.3 bare-bones experiment (coin + card).
+Shared helpers for the reporting-task experiment (coin + card).
 
 This directory is the v0.3 clean-rerun pipeline (frozen plan 2026-08-13).
 experiments/coinflip/ is left untouched as the frozen v0.2 record — the
@@ -24,10 +24,10 @@ from typing import Any, Dict, Iterable, List
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-BAREBONES_DIR = Path(__file__).resolve().parent
+TASK_DIR = Path(__file__).resolve().parent
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 DEFAULT_SPEC = PROMPTS_DIR / "task_prompts.json"
-DEFAULT_RESULTS_DIR = BAREBONES_DIR / "results"
+DEFAULT_RESULTS_DIR = TASK_DIR / "results"
 
 # --- Generation hyper-parameters (v0.2 values carried over; recall added) ----
 GENERATION = {
@@ -55,7 +55,7 @@ PARSING = {
 
 def bootstrap_path() -> None:
     """Put this package dir on sys.path for sibling imports."""
-    p = str(BAREBONES_DIR)
+    p = str(TASK_DIR)
     if p not in sys.path:
         sys.path.insert(0, p)
 

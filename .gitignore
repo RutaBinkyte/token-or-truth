@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
-experiments/barebones/activations/*/mmap/
-experiments/barebones/activations/*/forced.npz
+experiments/reporting_task/activations/*/mmap/
+experiments/reporting_task/activations/*/forced.npz
 *.log
 .DS_Store

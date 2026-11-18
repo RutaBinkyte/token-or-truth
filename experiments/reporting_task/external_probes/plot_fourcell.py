@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Layer-curve figure for the four-cell test. Reads results/all_layers.csv.
-    python3 experiments/barebones/external_probes/plot_fourcell.py
+    python3 experiments/reporting_task/external_probes/plot_fourcell.py
 Writes results/fig_fourcell_layers_{yesno,corr}.{pdf,png} and results/fig_fourcell_cells.{pdf,png}.
 """
 import csv

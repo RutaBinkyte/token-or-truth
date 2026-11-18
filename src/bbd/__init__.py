@@ -1,4 +1,4 @@
-"""bbd — shared infrastructure for the Bare-Bones Deception experiments.
+"""bbd — shared infrastructure for the Token or Truth experiments.
 
 Deliberately thin. Everything here is a leaf module with no intra-package
 dependencies, so an experiment script can import exactly what it needs:

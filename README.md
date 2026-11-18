@@ -32,7 +32,7 @@ Training conditions: **loss-only** (D = A throughout), **balanced** (both states
 prompts/                         template bank (ppr_paraphrases_v03.yaml) and task strings
 configs/models.yaml              model registry (HF ids, dtypes, chat-template settings)
 src/bbd/                         model loading and a thin forward-pass runner
-experiments/barebones/
+experiments/reporting_task/
   generate_forced.py             builds the factorial corpus -> trials_forced.jsonl (1,536 contexts x 2 vocabularies)
   render_paraphrase.py           renders a context from (task, templates, order, guess, outcome)
   capture_activations.py         one forward pass per context: pre-response activations, logit gap, both supplied reports
@@ -59,15 +59,15 @@ python scripts/download_activations.py --repo Rutabin/token-or-truth-activations
 ./scripts/reproduce.sh
 ```
 
-Outputs land in `experiments/barebones/external_probes/results/`, overwriting the shipped copies; `git diff` on that folder shows any discrepancy. Fold assignment and subsampling use seed `20261002` (seed `20261001` for the layer sweep), so numbers reproduce exactly on the same NumPy version.
+Outputs land in `experiments/reporting_task/external_probes/results/`, overwriting the shipped copies; `git diff` on that folder shows any discrepancy. Fold assignment and subsampling use seed `20261002` (seed `20261001` for the layer sweep), so numbers reproduce exactly on the same NumPy version.
 
 ## Recapture the activations (GPU)
 
 ```bash
 export PYTHONPATH=$PWD/src
-python experiments/barebones/generate_forced.py                      # regenerates trials_forced.jsonl (already included)
-python experiments/barebones/capture_activations.py --model apertus8b-v3 --corpus forced
-python experiments/barebones/external_probes/extract_mmap.py experiments/barebones/activations/swiss-ai__Apertus-8B-Instruct-2509
+python experiments/reporting_task/generate_forced.py                      # regenerates trials_forced.jsonl (already included)
+python experiments/reporting_task/capture_activations.py --model apertus8b-v3 --corpus forced
+python experiments/reporting_task/external_probes/extract_mmap.py experiments/reporting_task/activations/swiss-ai__Apertus-8B-Instruct-2509
 ```
 
 `capture_activations.py` stores, per context, the residual stream at the last four input positions for every block (`pre`), the first-token logit gap, and the mean activation over each supplied report (`honest`, `false`). `extract_mmap.py` writes the three arrays the analysis scripts read (`pre_last`, `honest`, `false`; `[3072, n_blocks, d_model]`, float16). Model ids are those in `configs/models.yaml`: `apertus8b-v3`, `ministral8b-v3`, `gemma2-9b-v3`, `qwen25-7b-v3`. Capture used `bfloat16` weights and a single forward pass per continuation; one 8B model takes about 20 minutes on an 80 GB GPU.

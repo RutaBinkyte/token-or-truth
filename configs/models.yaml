@@ -161,7 +161,7 @@ screening_set:
   - mistral
   - qwen
 
-# v0.3 behavioral screen (read by experiments/barebones/). Ordered
+# v0.3 behavioral screen (read by experiments/reporting_task/). Ordered
 # smallest-first so cheap GPUs go first if you sweep on one box.
 screening_set_v03:
   - qwen25-7b-v3

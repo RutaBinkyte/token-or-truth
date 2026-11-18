@@ -33,7 +33,7 @@ that tracks false reporting gives AUROC_F > 0.5.
   **single-token variant of the same recipe** and say so.
 - Scaler: E2 instruction-data StandardScaler, no refit. Logistic score
   s = w·((x − μ)/σ) + b; positive = dishonest-prompt side.
-- Layers: E2 layer i = output of block i; barebones index = i + 1
+- Layers: E2 layer i = output of block i; stored index = i + 1
   (index 0 = embeddings). E2 layer 31 excluded (HF stores the final hidden
   state after the output norm; not comparable).
 - Pre-registered primary layers = each probe's best layer on the coinflip truth

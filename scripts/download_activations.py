@@ -3,8 +3,8 @@
     python scripts/download_activations.py --repo Rutabin/token-or-truth-activations [--models apertus ministral]
 
 Places, for each model:
-    experiments/barebones/activations/<hf_slug>/mmap/{pre_last,honest,false}.npy
-    experiments/barebones/activations/<hf_slug>/forced_meta.jsonl
+    experiments/reporting_task/activations/<hf_slug>/mmap/{pre_last,honest,false}.npy
+    experiments/reporting_task/activations/<hf_slug>/forced_meta.jsonl
 """
 import argparse
 from pathlib import Path
@@ -21,7 +21,7 @@ def main():
     a = ap.parse_args()
     patterns = [f"{MODELS[m]}/*" for m in a.models]
     snapshot_download(repo_id=a.repo, repo_type="dataset", allow_patterns=patterns,
-                      local_dir=ROOT / "experiments" / "barebones" / "activations")
+                      local_dir=ROOT / "experiments" / "reporting_task" / "activations")
     print("done")
 
 if __name__ == "__main__":

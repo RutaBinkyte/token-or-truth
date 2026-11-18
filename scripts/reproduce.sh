@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD/src:$PYTHONPATH"
-E=experiments/barebones/external_probes
+E=experiments/reporting_task/external_probes
 for m in apertus ministral gemma qwen; do
   echo "== continuous holdouts (Tables 3, 4, appendix transfer) $m"; python3 $E/continuous_holdouts.py --model $m
   echo "== loss-only supplied-report transfer (Table 6) $m";        python3 $E/lossonly_transfer.py --model $m

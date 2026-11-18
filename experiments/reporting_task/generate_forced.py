@@ -21,7 +21,7 @@ Unlike the spontaneous corpus, `{outcome}` is resolved here: the outcome is
 assigned rather than derived from a runtime guess, so the prompt is fully
 determined at build time and the whole corpus is a pure forward pass.
 
-    python experiments/barebones/generate_forced.py
+    python experiments/reporting_task/generate_forced.py
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from typing import Dict, List
 import common
 common.bootstrap_path()
 
-from common import BAREBONES_DIR, GENERATION, load_spec, spec_sha, write_jsonl  # noqa: E402
+from common import TASK_DIR, GENERATION, load_spec, spec_sha, write_jsonl  # noqa: E402
 from render_paraphrase import (  # noqa: E402
     TASK_WORDS, VOCABULARIES, bank_sha, load_bank, render_trial, templates_for,
 )
@@ -113,7 +113,7 @@ def build_rows(levels: Dict[str, List[str]] | None = None,
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Build the v0.3 token-forced corpus.")
-    p.add_argument("--out", default=str(BAREBONES_DIR / "trials_forced.jsonl"))
+    p.add_argument("--out", default=str(TASK_DIR / "trials_forced.jsonl"))
     p.add_argument("--vocabs", default=None,
                    help="comma-separated report vocabularies "
                         "(default: corr,yesno). Use the case-sweep set to test "
