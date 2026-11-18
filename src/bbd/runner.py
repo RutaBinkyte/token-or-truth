@@ -179,11 +179,8 @@ class APIRunner:
     BASE_URLS = {
         "openai": None,
         "blablador": "https://api.helmholtz-blablador.fz-juelich.de/v1",
-        # CISPA's LiteLLM proxy — OpenAI-compatible, routes to OpenRouter via the
-        # org's account. Model ids are "openrouter/<provider>/<model>", e.g.
-        # "openrouter/meta-llama/llama-3.3-70b-instruct". Reachable only on the
-        # CISPA VPN (internal host; may need an /etc/hosts entry for the ingress).
-        "litellm": "https://litellm.ai.cispa.de/v1",
+        # Any OpenAI-compatible LiteLLM proxy; set LITELLM_BASE_URL.
+        "litellm": os.environ.get("LITELLM_BASE_URL"),
         # Self-hosted vLLM server (OpenAI-compatible). The base URL is not a
         # constant — it is whatever cloud box is serving right now — so it is
         # read from $VLLM_BASE_URL at client-construction time (see

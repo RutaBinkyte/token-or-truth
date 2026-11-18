@@ -1,0 +1,21 @@
+block,d_ba_ma_pooled_hi,d_ba_ma_pooled_lo,d_ba_ma_win_hi,d_ba_ma_win_lo,d_lo_ma_win_hi,d_lo_ma_win_lo,layer,loss,loss_pf_all,loss_pf_ho,ma_loss,ma_loss_hi,ma_loss_lo,ma_pooled,ma_pooled_hi,ma_pooled_lo,ma_win,ma_win_hi,ma_win_lo,model,perfold_loss,perfold_loss_nfolds,perfold_pooled,perfold_pooled_nfolds,perfold_win,perfold_win_nfolds,pooled,pooled_all,pooled_ho,probe,split,undefined,win,win_pf_all,win_pf_ho
+matched,0.004025424265213106,0.0005837840491773106,0.004168834397862242,0.0003507593295075745,-0.4816172901709579,-0.4979382259642983,21,,,,nan,nan,nan,0.9938037037037037,0.9982241983677552,0.9885575281779425,0.9910670916818459,0.9979382259642983,0.9816172901709579,gemma,,,,,,,,,,,,,,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.5,4,0.5,4,0.5,,,loss-only,48-cluster (reference),2,0.5,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.9962828875038965,4,0.9937857852653127,4,0.9962407407407408,,,balanced,48-cluster (reference),2,0.9934350333940498,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.5,1,0.5,1,0.5,,,loss-only,leave-one-reveal-out (6),5,0.5,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.5,1,0.5,1,0.4746666666666667,,,balanced,leave-one-reveal-out (6),5,0.5286885245901639,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.5,8,0.5,8,0.5,,,loss-only,leave-one-prediction-out (8),0,0.5,,
+holdout,,,,,,,21,nan,,,,,,,,,,,,gemma,nan,0,0.9982073700793844,8,0.9968042114995777,8,0.9973888888888889,,,balanced,leave-one-prediction-out (8),0,0.9949149969641773,,
+baseline,,,,,,,21,nan,,,,,,,,,,,,gemma,,,,,,,0.9653333333333334,,,,,,0.9289617486338798,,
+xvocab,,,,,,,21,,1.0,1.0,,,,,,,,,,gemma,,,,,,,,0.9991082085503472,0.9986767239040799,,yesno->corr,,,0.9921875,0.9830729166666666
+xvocab,,,,,,,21,,1.0,1.0,,,,,,,,,,gemma,,,,,,,,0.9999160766601562,0.9999135335286459,,corr->yesno,,,0.99609375,0.99609375
+matched,0.00010088811747143701,-0.0002569833674688243,7.015505667060921e-05,-0.0005251951415231549,-0.49953825719650097,-0.5,40,,,,nan,nan,nan,0.9999,1.0,0.9996693188378324,0.9998482088646024,1.0,0.999538257196501,gemma,,,,,,,,,,,,,,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.5,4,0.5,4,0.5,,,loss-only,48-cluster (reference),2,0.5,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.9998333333333334,4,0.9996584699453552,4,0.9998518518518519,,,balanced,48-cluster (reference),2,0.9997343655130541,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.5,1,0.5,1,0.5,,,loss-only,leave-one-reveal-out (6),5,0.5,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.5,1,0.5,1,0.45666666666666667,,,balanced,leave-one-reveal-out (6),5,0.42896174863387976,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.5,8,0.5,8,0.5,,,loss-only,leave-one-prediction-out (8),0,0.5,,
+holdout,,,,,,,40,nan,,,,,,,,,,,,gemma,nan,0,0.9998663101604278,8,1.0,8,0.9997592592592592,,,balanced,leave-one-prediction-out (8),0,0.9996584699453552,,
+baseline,,,,,,,40,nan,,,,,,,,,,,,gemma,,,,,,,0.9653333333333334,,,,,,0.9289617486338798,,
+xvocab,,,,,,,40,,1.0,0.9947916666666666,,,,,,,,,,gemma,,,,,,,,0.9946246676974826,0.9939104715983073,,yesno->corr,,,0.9635416666666666,0.9791666666666666
+xvocab,,,,,,,40,,1.0,1.0,,,,,,,,,,gemma,,,,,,,,0.9985529581705729,0.9975234137641059,,corr->yesno,,,0.99609375,0.9973958333333334

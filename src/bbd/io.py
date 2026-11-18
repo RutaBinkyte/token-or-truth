@@ -2,16 +2,16 @@
 IO utilities for saving and loading activation files.
 
 Two-phase save pattern (why we go through /tmp):
-On the cluster, CISPA-work is a network filesystem (GPFS/NFS). Writing large
+On the cluster, the shared work directory is a network filesystem (GPFS/NFS). Writing large
 tensors (each group file ~100–500 MB for 4096-dim activations) directly to
 GPFS while the GPU job is running creates network IO contention and can cause
 the job to stall or hit write timeouts.
 
 The pattern instead:
     1. During the job: save to /tmp/job-$SLURM_JOB_ID/ (local NVMe, fast)
-    2. At job end: copy to CISPA-work (one sequential copy, easier for GPFS)
+    2. At job end: copy to the shared work directory (one sequential copy, easier for GPFS)
 
-This is standard practice on CISPA and most HPC clusters. The SLURM script's
+This is standard practice on most HPC clusters. The SLURM script's
 post-run section handles the final copy; these helpers handle the in-job write.
 
 File format: torch.save() with a dict containing:
@@ -79,7 +79,7 @@ def save_activations(
     Args:
         data: dict with layer arrays, labels, metadata, config
         filename: e.g. "regime=roleplay_motive=self_context=interpersonal.pt"
-        output_dir: final destination on CISPA-work
+        output_dir: final destination on the shared work directory
         use_tmp: if True, write to /tmp first then copy to output_dir.
                  Set False for local runs where /tmp staging is unnecessary.
 
@@ -131,7 +131,7 @@ def load_activations(path: str | Path) -> Dict[str, Any]:
         raise FileNotFoundError(
             f"Activation file not found: {path}\n"
             "Run experiments/extract_activations.py to generate it.\n"
-            "Check that CISPA_WORK is set correctly and the extraction job completed."
+            "Check that the work directory is set correctly and the extraction job completed."
         )
     # weights_only=False needed because we save numpy arrays and plain dicts.
     # Keyword not available in torch < 1.13 — try both forms.

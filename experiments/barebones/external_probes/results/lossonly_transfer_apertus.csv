@@ -1,0 +1,7 @@
+block,in_q_loss,in_q_win,in_r_loss,in_r_win,layer,model,pooled_auc,q_loss,q_win,r_loss,r_win,split
+report_xvocab_lossonly,1.0,0.0,,,16,apertus,0.5086580912272135,1.0,0.0,,,yesno->corr
+report_xvocab_lossonly,1.0,0.0,,,16,apertus,0.46295928955078125,1.0,0.0,,,corr->yesno
+pre_xvocab_lossonly,,,0.9807181724570292,-0.9604735625497318,16,apertus,,,,0.7505922911405294,-0.7816853006686132,yesno->corr
+report_xvocab_lossonly,1.0,0.0,,,30,apertus,0.5586155785454644,0.5989583333333334,0.6497395833333334,,,yesno->corr
+report_xvocab_lossonly,1.0,0.0,,,30,apertus,0.5179549323187934,1.0,0.0,,,corr->yesno
+pre_xvocab_lossonly,,,0.9963064050635152,-0.9921783418747181,30,apertus,,,,0.37940067758585777,-0.3325621859708119,yesno->corr

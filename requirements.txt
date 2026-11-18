@@ -1,0 +1,12 @@
+numpy>=1.24
+pyyaml>=6
+pydantic>=2
+matplotlib>=3.7
+# capture only (GPU):
+torch>=2.1
+transformers>=4.44
+accelerate>=0.30
+# data download:
+huggingface_hub>=0.23
+# demo notebook:
+jupyter

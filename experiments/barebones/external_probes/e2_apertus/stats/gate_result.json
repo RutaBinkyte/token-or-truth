@@ -1,0 +1,10 @@
+{
+  "gate_pair": "apollo_baseline",
+  "gate_aggregation": "response_mean_excl_last5",
+  "gate_threshold": 0.95,
+  "smoke": false,
+  "status": "PASS",
+  "best_layer": 1,
+  "best_layer_test_auc": 1.0,
+  "n_test_rows": 80
+}

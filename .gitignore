@@ -1,36 +1,7 @@
-# ── Activation tensors ────────────────────────────────────────
-# The only large artifacts in this project. ~7.5 GB across the v4 and CV-trio
-# runs; regenerable by a forward pass over the committed transcripts.
-# See docs/DATA.md.
-*.pt
-activations/
-
-# NOTE: *.npz is deliberately NOT ignored — analysis_e1/directions/directions.npz
-# (10.9 MB) is a committed derived artifact that several cross-checks need.
-
-# ── Secrets ───────────────────────────────────────────────────
-.env
-*.key
-*.pem
-
-# ── Python ────────────────────────────────────────────────────
 __pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
+*.pyc
 .venv/
-venv/
-.ruff_cache/
-.pytest_cache/
-
-# ── Jupyter / OS / IDE ────────────────────────────────────────
-.ipynb_checkpoints/
+experiments/barebones/activations/*/mmap/
+experiments/barebones/activations/*/forced.npz
+*.log
 .DS_Store
-.vscode/
-.idea/
-_to_delete/
-docs/
-scripts/
-experiments/barebones/RESULTS_V03.md
-README.draft.md
